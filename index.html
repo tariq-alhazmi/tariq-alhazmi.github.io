@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -245,6 +245,39 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   .livegal{grid-template-columns:1fr;padding-inline:22px}
   .livehead,.sub{padding-inline:22px}
 }
+
+/* ===== motion (from the Tile Lattice design system) ===== */
+:root{--tick-1:90ms;--tick-2:180ms;--tick-3:360ms;--tick-4:720ms;--glide:cubic-bezier(.22,1,.36,1);--steps:steps(6,end)}
+.btn,.tbtn,.lang{transition:transform var(--tick-1) var(--glide),background var(--tick-2) var(--glide),border-color var(--tick-2) var(--glide),color var(--tick-2) var(--glide),box-shadow var(--tick-3) var(--glide)}
+.btn:active,.tbtn:active,.lang:active{transform:scale(.96)}
+.btn.primary:hover{box-shadow:var(--glow)}
+.project,.card,.sk,.tl,.svc,.fcard,.live,.exp{transition:transform var(--tick-3) var(--glide),border-color var(--tick-3) var(--glide),box-shadow var(--tick-3) var(--glide)}
+.project:hover,.sk:hover,.tl:hover{border-color:rgba(var(--acc-rgb),.45);box-shadow:var(--glow)}
+.card:hover,.svc:hover,.live:hover{box-shadow:var(--glow)}
+.tiles i{transition:transform var(--tick-3) var(--glide),box-shadow var(--tick-3) var(--glide),background var(--tick-3) var(--glide)}
+.tiles i:hover{transform:translateY(-4px);box-shadow:var(--glow)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lb{animation:none}.lb.on{animation:lbin var(--tick-3) var(--glide)}
+@keyframes lbin{from{opacity:0}to{opacity:1}}
+/* tile wake-up: ghost -> outlined -> lit, in cell steps */
+.js .tiles i{opacity:0;transform:scale(.6)}
+.js .tiles.go i{animation:wake var(--tick-4) var(--glide) forwards;animation-delay:calc(var(--n)*45ms)}
+@keyframes wake{0%{opacity:0;transform:scale(.6)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.js .tiles.go .L{animation:wake var(--tick-4) var(--glide) forwards,pulse 1.6s var(--glide) 1.1s 1;animation-delay:calc(var(--n)*45ms),1.1s}
+@keyframes pulse{0%,100%{box-shadow:var(--glow)}50%{box-shadow:0 0 56px 6px rgba(var(--acc-rgb),.55)}}
+/* pixel strip fills in cells */
+.js .pixel{transform-origin:right center;transform:scaleX(0)}
+.js .pixel.go{animation:fillx var(--tick-4) var(--steps) forwards}
+html[lang="en"] .pixel{transform-origin:left center}
+@keyframes fillx{to{transform:scaleX(1)}}
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(16px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity var(--tick-4) var(--glide),transform var(--tick-4) var(--glide)}
+.k{font-weight:inherit}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .js .tiles i,.js .rv,.js .pixel{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -457,28 +490,20 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
         <img src="img/theit-live-products.jpg" class="zoom" alt="THE IT live products">
         <img src="img/theit-live-product.jpg" class="zoom" alt="THE IT live product page">
       </div>
-      <p class="sub" data-en="Figma design">تصميم فيقما</p>
-      <div class="shot duo">
-        <figure><img src="img/theit-home-cover.jpg" class="zoom" data-full="img/theit-home.jpg" alt=""><figcaption data-en="Main theme">التصميم الأساسي</figcaption></figure>
-        <figure><img src="img/theit-winter-home-cover.jpg" class="zoom" data-full="img/theit-winter-home.jpg" alt=""><figcaption data-en="Winter ❄️ seasonal theme">نسخة الشتاء ❄️ الموسمية</figcaption></figure>
-      </div>
       <div class="body">
         <div>
-          <div class="tags"><span class="tag gold" data-en="Real client">عميل حقيقي</span><span class="tag gold">E-commerce</span><span class="tag" data-en="Zid platform">منصة زد</span><span class="tag">1920 × 1080</span></div>
+          <div class="tags"><span class="tag gold" data-en="Real client">عميل حقيقي</span><span class="tag gold">E-commerce</span><span class="tag" data-en="Zid platform">منصة زد</span></div>
           <h3 data-en="THE IT Coffee — Store Redesign">THE IT Coffee — إعادة تصميم المتجر</h3>
-          <p data-en="Full redesign of a specialty-coffee store on Zid: every page and all 10 products. The goal was to keep the coffee identity while letting customers order straight from the home page. I delivered two designs — the main theme and a seasonal Winter version.">إعادة تصميم كاملة لمتجر قهوة مختصة على منصة زد، شملت كل الصفحات والمنتجات العشرة. الهدف: الحفاظ على هوية القهوة، مع تمكين العميل من الطلب مباشرة من الصفحة الرئيسية. سلّمت تصميمين: الأساسي، ونسخة موسمية للشتاء.</p>
-          <div class="plinks"><a class="btn primary" href="https://theitcoffeesa.net/" target="_blank" data-en="Live store ↗">المتجر المباشر ↗</a><a class="btn" href="https://www.figma.com/design/WlXacnevGb4oJMa5bysAy8/the-it?node-id=20-182" target="_blank" data-en="Open in Figma ↗">افتح في فيقما ↗</a></div>
+          <p data-en="A specialty-coffee store on Zid, redesigned and running live: the coffee identity is kept while customers can order straight from the home page. Built as a CSS/JS layer on the store’s Zid theme, including a seasonal Winter look.">متجر قهوة مختصة على منصة زد، أعدت تصميمه وهو يعمل الآن مباشرة: حافظت على هوية القهوة، ومكّنت العميل من الطلب من الصفحة الرئيسية. نُفّذ كطبقة CSS وJS فوق ثيم زد، ويشمل نسخة موسمية للشتاء.</p>
+          <div class="plinks"><a class="btn primary" href="https://theitcoffeesa.net/" target="_blank" data-en="Live store ↗">المتجر المباشر ↗</a></div>
         </div>
         <div class="facts">
           <div class="fact"><b data-en="“Order now” on every card">«اطلب الآن» في كل بطاقة</b><span data-en="Checkout next to add-to-cart — fewer steps to buy.">زر إتمام الطلب بجانب «للسلة» لتقليل خطوات الشراء.</span></div>
-          <div class="fact"><b data-en="Product pages that tell a story">صفحات منتج تحكي القصة</b><span data-en="Origin, processing, tasting-note illustrations and a brew guide (ratio, temperature, time).">المنشأ والمعالجة ورسومات لإيحاءات النكهة ودليل تحضير (النسبة، الحرارة، الزمن).</span></div>
-          <div class="fact"><b data-en="18 screens per theme">18 شاشة لكل تصميم</b><span data-en="Home, categories, 10 products, cart, checkout, success, policies and mega menu.">الرئيسية، الأقسام، 10 منتجات، السلة، إتمام الطلب، تأكيد الطلب، السياسات والقائمة.</span></div>
+          <div class="fact"><b data-en="Seasonal Winter theme">ثيم الشتاء الموسمي</b><span data-en="Snow, icicles and an ice-blue palette layered on the live store — switchable back after the season.">ثلج وتدلّيات جليد وألوان أزرق جليدي فوق المتجر المباشر، ويمكن إرجاعه بعد الموسم.</span></div>
+          <div class="fact"><b data-en="Built on Zid">منفّذ على زد</b><span data-en="Custom CSS + JS on the current theme, no theme swap needed.">CSS وJS مخصصين فوق الثيم الحالي بدون الحاجة لتغيير الثيم.</span></div>
         </div>
       </div>
-      <div class="gallery g2">
-        <img src="img/theit-product-cover.jpg" class="zoom" data-full="img/theit-product.jpg" alt="">
-        <img src="img/theit-winter-product-cover.jpg" class="zoom" data-full="img/theit-winter-product.jpg" alt="">
-      </div>
+      
     </article>
 
     <div class="grid">
@@ -646,6 +671,58 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   var lb=document.getElementById('lb'),li=lb.querySelector('img');
   document.querySelectorAll('.zoom').forEach(function(i){i.onclick=function(){li.src=i.dataset.full||i.src;lb.classList.add('on')}});
   lb.onclick=function(){lb.classList.remove('on')};
+
+
+  // ===== motion =====
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // tiles wake in order + pixel strip fill
+  if(tl){[].forEach.call(tl.children,function(i,n){i.style.setProperty('--n',n)});requestAnimationFrame(function(){tl.classList.add('go')})}
+  var px=document.querySelector('.pixel');if(px)requestAnimationFrame(function(){px.classList.add('go')});
+  // scroll reveal
+  var rv=document.querySelectorAll('.project,.svc,.fcard,.sk,.tl,.card,.live,.exp,.book,.head');
+  rv.forEach(function(e){e.classList.add('rv')});
+  if('IntersectionObserver' in window&&!reduce){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in')},900)}})},{threshold:.12});
+    rv.forEach(function(e){io.observe(e)});
+  }else rv.forEach(function(e){e.classList.add('in')});
+  // counters (count up once, ease-out)
+  function count(el){
+    var t=el.textContent,m=t.match(/^(\D*)([\d,]+(?:\.\d+)?)(\D*)$/);if(!m)return;
+    var end=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length,comma=m[2].indexOf(',')>-1,t0=null;
+    function fmt(v){var x=v.toFixed(dec);return m[1]+(comma?Number(x).toLocaleString('en-US'):x)+m[3]}
+    function f(ts){if(t0===null)t0=ts;var p=Math.min((ts-t0)/900,1),e=1-Math.pow(1-p,3);el.textContent=fmt(end*e);if(p<1)requestAnimationFrame(f);else el.textContent=t}
+    requestAnimationFrame(f);
+  }
+  var cs=document.querySelectorAll('.stats b,.fstats b');
+  if(!reduce&&'IntersectionObserver' in window){
+    var co=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){count(x.target);co.unobserve(x.target)}})},{threshold:.6});
+    cs.forEach(function(e){co.observe(e)});
+  }
+  // kashida (tatweel): grows in cell steps on hover/focus; hero headline grows once on load
+  var JOIN='بتثنيسشصض',TW='\u0640';
+  function kpos(txt){
+    var words=txt.split(' '),bi=-1,bl=0;
+    words.forEach(function(w,i){if(w.length>bl){bl=w.length;bi=i}});
+    var w=words[bi],at=-1;
+    for(var i=0;i<w.length-1;i++){if(JOIN.indexOf(w[i])>-1&&w[i+1]!==' '&&w[i+1]!=='ا'&&w[i+1]!=='ر'&&w[i+1]!=='د'&&w[i+1]!=='و'){at=i;break}}
+    if(at<0)return null;
+    var off=0;for(var j=0;j<bi;j++)off+=words[j].length+1;
+    return off+at+1;
+  }
+  function kgrow(el,max,from){
+    if(html.lang!=='ar'||reduce)return;
+    var base=el._kbase||(el._kbase=el.textContent.split(TW).join('')),pos=kpos(base);if(pos==null)return;
+    var n=from||0;clearInterval(el._kt);
+    el._kt=setInterval(function(){n++;el.textContent=base.slice(0,pos)+TW.repeat(n)+base.slice(pos);if(n>=max)clearInterval(el._kt)},90);
+  }
+  function kreset(el){clearInterval(el._kt);if(el._kbase)el.textContent=el._kbase}
+  document.querySelectorAll('.links a,.svc h3,.card h3,.fcard h2').forEach(function(e){
+    var g=e.closest('a')||e;
+    g.addEventListener('mouseenter',function(){kgrow(e,5)});g.addEventListener('focus',function(){kgrow(e,5)});
+    g.addEventListener('mouseleave',function(){kreset(e)});g.addEventListener('blur',function(){kreset(e)});
+  });
+  var hem=document.querySelector('.hero h1 em');
+  if(hem&&!reduce&&html.lang==='ar'){var hb=hem.textContent.split(TW).join(''),hp=kpos(hb);if(hp!=null){var hn=0;hem.textContent=hb;setTimeout(function(){var iv=setInterval(function(){hn++;hem.textContent=hb.slice(0,hp)+TW.repeat(hn)+hb.slice(hp);if(hn>=5)clearInterval(iv)},120)},400)}}
 
   // booking
   var f=document.getElementById('book');
