@@ -7,26 +7,35 @@
 <meta name="description" content="ملف أعمال طارق الحازمي — مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم من مكة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Cairo:wght@800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=Cairo:wght@800&family=IBM+Plex+Mono:wght@500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
-:root{
-  --bg:#0f1112;--bg2:#16191b;--card:#1b1f21;--line:#2a2f32;
-  --text:#ecebe6;--muted:#9a9c98;--gold:#c9a96a;--gold2:#e2c88f;--emerald:#2f8f7d;
+:root,[data-theme="dark"]{
+  --bg:#06141a;--bg2:#0b1f28;--card:#0e2630;--line:#1d3b47;
+  --text:#eaf6f8;--muted:#8fb0b9;--gold:#ffb12b;--gold2:#ffcb6b;--emerald:#2ec4d6;
+  --acc-rgb:255,177,43;--on-accent:#1a1200;--navbg:rgba(6,20,26,.82);--cs:dark;
+  --glow:0 0 40px rgba(255,177,43,.35);--hatch:#10303b;
   --radius:20px;--max:1180px;
+}
+[data-theme="light"]{
+  --bg:#fbf8f2;--bg2:#f1ece1;--card:#ffffff;--line:#e0d8c6;
+  --text:#12303a;--muted:#566f77;--gold:#0b5566;--gold2:#0b5566;--emerald:#0b7f8f;
+  --acc-rgb:11,85,102;--on-accent:#ffffff;--navbg:rgba(251,248,242,.85);--cs:light;
+  --glow:0 8px 30px rgba(11,85,102,.25);--hatch:#ebe4d2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);transition:background .25s,color .25s;color:var(--text);font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
 html[lang="en"] body{font-family:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:auto;padding:0 24px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(15,17,18,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
-.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--gold);color:#111;font-family:Inter;font-size:15px}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;box-shadow:var(--glow);background:var(--gold);color:var(--on-accent);font-family:Inter;font-size:15px}
 .links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
 .links a:hover{color:var(--text)}
 .lang{border:1px solid var(--line);background:transparent;color:var(--text);padding:7px 16px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
@@ -34,25 +43,25 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 
 /* hero */
 .hero{padding:110px 0 90px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(201,169,106,.18),transparent 65%);pointer-events:none}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(var(--acc-rgb),.18),transparent 65%);pointer-events:none}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(47,143,125,.2)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(46,196,214,.22)}
 .hero h1{font-size:clamp(36px,5.6vw,66px);line-height:1.2;margin:22px 0 18px;font-weight:700;max-width:900px}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:640px}
 .cta{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
 .btn{padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.2s}
-.btn.primary{background:var(--gold);color:#111;border-color:var(--gold)}
+.btn.primary{background:var(--gold);color:var(--on-accent);border-color:var(--gold)}
 .btn.primary:hover{background:var(--gold2)}
 .btn:hover{border-color:var(--gold)}
-.stats{display:flex;gap:46px;margin-top:60px;flex-wrap:wrap}
-.stats div b{display:block;font-size:30px;font-family:Inter;color:var(--text)}
+.stats{display:flex;gap:34px 40px;margin-top:60px;flex-wrap:wrap}
+.stats div{min-width:0}.stats div b{display:block;font-size:30px;font-family:Inter;color:var(--text)}
 .stats div span{color:var(--muted);font-size:14px}
 
 /* sections */
 section{padding:90px 0;border-top:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
-.head small{color:var(--gold);font-size:13px;letter-spacing:.08em;font-family:Inter;text-transform:uppercase}
+.head small{color:var(--gold);font-size:12px;letter-spacing:.12em;font-family:"IBM Plex Mono",Inter;text-transform:uppercase}
 .head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.25;margin-top:6px}
 .head p{color:var(--muted);max-width:460px}
 
@@ -63,14 +72,14 @@ section{padding:90px 0;border-top:1px solid var(--line)}
 .project .body{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:36px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .tag{font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-family:Inter}
-.tag.gold{border-color:rgba(201,169,106,.5);color:var(--gold2)}
+.tag.gold{border-color:rgba(var(--acc-rgb),.5);color:var(--gold2)}
 .project h3{font-size:28px;margin-bottom:10px}
 .project p{color:var(--muted)}
 .facts{display:grid;gap:14px;align-content:start}
 .fact{border-inline-start:2px solid var(--gold);padding-inline-start:14px}
 .fact b{display:block;font-size:14px}
 .fact span{color:var(--muted);font-size:14px}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--gold2);background:rgba(201,169,106,.1);padding:6px 12px;border-radius:10px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--gold2);background:rgba(var(--acc-rgb),.1);padding:6px 12px;border-radius:10px}
 .plinks{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 36px 36px}
 .gallery img{border-radius:12px;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/10;object-fit:cover;object-position:top}
@@ -97,7 +106,7 @@ section{padding:90px 0;border-top:1px solid var(--line)}
 /* designs grid */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(201,169,106,.45)}
+.card:hover{transform:translateY(-4px);border-color:rgba(var(--acc-rgb),.45)}
 .card .img{aspect-ratio:16/10;overflow:hidden;background:var(--bg2);position:relative}
 .card .img img{width:100%;height:100%;object-fit:cover;object-position:top}
 .card .img .phone{position:absolute;bottom:-30px;inset-inline-end:22px;width:24%;border-radius:16px;border:3px solid #222;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -157,11 +166,11 @@ section{padding:90px 0;border-top:1px solid var(--line)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .fields label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
 .fields .full{grid-column:1/-1}
-.fields input,.fields select,.fields textarea{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color-scheme:dark}
+.fields input,.fields select,.fields textarea{font:inherit;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color-scheme:var(--cs)}
 .fields input:focus,.fields select:focus,.fields textarea:focus{outline:none;border-color:var(--gold)}
 .book-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .book-actions .btn{cursor:pointer;font:inherit;font-weight:600;background:transparent;color:var(--text)}
-.book-actions .btn.primary{background:var(--gold);color:#111}
+.book-actions .btn.primary{background:var(--gold);color:var(--on-accent)}
 @media(max-width:600px){.fields{grid-template-columns:1fr}.book{padding:22px}}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;text-align:center}
 
@@ -181,6 +190,61 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   .exp{grid-template-columns:1fr}
   .project .body,.gallery{padding-inline:22px}
 }
+
+/* ===== new identity: tile lattice ===== */
+.tbtn{width:38px;height:38px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:16px}
+.tbtn:hover{border-color:var(--gold);color:var(--gold2)}
+.navr{display:flex;gap:10px;align-items:center}
+.hero .txt{max-width:700px;position:relative;z-index:1}
+.hero .tiles{position:absolute;top:70px;inset-inline-end:max(24px,calc((100vw - var(--max))/2 + 24px));width:264px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;opacity:.95}
+.hero .tiles i{aspect-ratio:1;border-radius:16px;display:block}
+.tiles .g{border:1.5px dashed var(--line);background:repeating-linear-gradient(45deg,var(--hatch) 0 2px,transparent 2px 8px)}
+.tiles .o{border:1.5px solid rgba(var(--acc-rgb),.55);background:rgba(var(--acc-rgb),.06)}
+.tiles .f{background:rgba(var(--acc-rgb),.22);border:1.5px solid rgba(var(--acc-rgb),.5)}
+.tiles .L{background:var(--gold);box-shadow:var(--glow)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at 20% 15%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 20% 15%,#000,transparent 65%)}
+.pixel{height:14px;background:linear-gradient(90deg,var(--gold),var(--emerald));-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 42%);-webkit-mask-size:7px 7px;mask-image:radial-gradient(circle,#000 38%,transparent 42%);mask-size:7px 7px;opacity:.7}
+.btn,.tag,.lang,.chip{border-radius:999px}
+.project,.card,.sk,.tl,.book,.live,.exp,.svc{border-radius:24px}
+.hero-kicker{margin-top:30px}
+
+/* Baseera featured */
+.feat{padding:56px 0 30px;border-top:0}
+.fcard{display:grid;grid-template-columns:1.05fr 1fr;background:var(--card);border:1.5px solid rgba(var(--acc-rgb),.55);border-radius:28px;overflow:hidden;box-shadow:var(--glow)}
+.fcard .fimg{background:var(--bg2);display:grid;place-items:center;padding:26px}
+.fcard .fimg img{border-radius:16px;border:1px solid var(--line);cursor:zoom-in}
+.fcard .ftxt{padding:34px;display:flex;flex-direction:column;gap:14px}
+.fcard h2{font-size:clamp(30px,3.4vw,42px);line-height:1.2}
+.fcard p{color:var(--muted)}
+.badge2{align-self:start;font:500 12px "IBM Plex Mono",Inter;letter-spacing:.1em;background:var(--gold);color:var(--on-accent);padding:5px 12px;border-radius:999px}
+.fstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fstats div{border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center;background:var(--bg2)}
+.fstats b{display:block;font:700 22px Inter;color:var(--gold2)}
+.fstats span{font-size:12px;color:var(--muted)}
+.note{font-size:13px!important}
+
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:10px;transition:.25s}
+.svc:hover{border-color:rgba(var(--acc-rgb),.6);transform:translateY(-3px)}
+.svc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--acc-rgb),.14);color:var(--gold2);font-size:22px}
+.svc h3{font-size:20px}
+.svc p{color:var(--muted);font-size:15px;flex:1}
+.svc .more{color:var(--gold2);font-weight:600;font-size:14px;margin-top:6px}
+.svc.hl{border:1.5px solid rgba(var(--acc-rgb),.6);box-shadow:var(--glow)}
+.livegal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:0 36px 6px}
+.livegal img{border-radius:14px;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%;height:100%}
+.livehead{padding:30px 36px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.livehead h3{font-size:22px}
+.livehead small{color:var(--muted);display:block;font-size:13px}
+.sub{padding:8px 36px 0;color:var(--muted);font:500 12px "IBM Plex Mono",Inter;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:860px){
+  .fcard,.svcs{grid-template-columns:1fr}
+  .fstats{grid-template-columns:1fr 1fr}
+  .hero .tiles{display:none}
+  .livegal{grid-template-columns:1fr;padding-inline:22px}
+  .livehead,.sub{padding-inline:22px}
+}
 </style>
 </head>
 <body>
@@ -189,33 +253,98 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   <div class="wrap">
     <a href="#" class="logo"><b>TA</b><span data-en="Tariq Alhazmi">طارق الحازمي</span></a>
     <div class="links">
+      <a href="#baseera" data-en="Baseera AI">بصيرة</a>
+      <a href="#services" data-en="Services">الخدمات</a>
       <a href="#apps" data-en="Apps">التطبيقات</a>
       <a href="#designs" data-en="UI/UX">تصميم الواجهات</a>
       <a href="#skills" data-en="Skills">المهارات</a>
       <a href="#about" data-en="About">عنّي</a>
       <a href="#book" data-en="Book a meeting">احجز موعد</a>
     </div>
-    <button class="lang" id="lang">English</button>
+    <div class="navr"><button class="tbtn" id="theme" aria-label="Theme" title="Dark / Light">☾</button><button class="lang" id="lang">English</button></div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <span class="chip"><i></i><span data-en="Open to work · Makkah, Saudi Arabia">متاح للعمل · مكة المكرمة</span></span>
-    <h1 data-en-html="I build <em>smart products</em> — from the data to the interface.">أبني <em>منتجات ذكية</em> من البيانات إلى الواجهة.</h1>
+  <div class="tiles" id="tiles" aria-hidden="true"></div>
+  <div class="wrap"><div class="txt">
+    <span class="chip"><i></i><span data-en="Open to work · Restaurant & café services · Makkah">متاح للعمل · مقدّم خدمات للمطاعم والكافيهات · مكة</span></span>
+    <h1 data-en-html="I build <em>smart products</em> — from the data to the interface.">أبني <em>منتجـــات ذكية</em> من البيانات إلى الواجهة.</h1>
     <p data-en="AI developer and UX/UI designer. Computer Science student (AI track) at Umm Al-Qura University. I design the experience in Figma, then build it in code.">مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم. طالب علوم الحاسب (مسار الذكاء الاصطناعي) في جامعة أم القرى. أصمم التجربة في فيقما، ثم أبنيها بالكود.</p>
     <div class="cta">
-      <a href="#apps" class="btn primary" data-en="View my work">شاهد أعمالي</a>
+      <a href="#baseera" class="btn primary" data-en="Try Baseera">جرّب بصيرة</a>
+      <a href="#apps" class="btn" data-en="View my work">شاهد أعمالي</a>
       <a href="https://github.com/tariq-alhazmi" target="_blank" class="btn">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/tariq-al-hazmi-b10035448/" target="_blank" class="btn">LinkedIn ↗</a>
     </div>
     <div class="stats">
+      <div><b>1</b><span data-en="Published AI model">نموذج ذكاء اصطناعي منشور</span></div>
       <div><b>2</b><span data-en="Full web apps">تطبيقات ويب كاملة</span></div>
       <div><b>5</b><span data-en="UI/UX designs">تصاميم واجهات</span></div>
       <div><b>3</b><span data-en="Accessible themes in Mizan">ثيمات في ميزان بينها وضع لعمى الألوان</span></div>
     </div>
-  </div>
+  </div></div>
 </header>
+<div class="pixel" aria-hidden="true"></div>
+
+<!-- ============ BASEERA (featured) ============ -->
+<section id="baseera" class="feat">
+  <div class="wrap">
+    <div class="fcard">
+      <div class="fimg"><img src="img/baseera.jpg" alt="Baseera" class="zoom"></div>
+      <div class="ftxt">
+        <span class="badge2">AI MODEL · LIVE</span>
+        <h2 data-en="Baseera — Achievement score prediction">بصيرة — نموذج توقّع التحصيلي للمدارس</h2>
+        <p data-en="An AI model that predicts a Saudi secondary school’s average achievement (Tahsili) score. Pick a region and a school, enter its average aptitude (Qudurat) score, and the model estimates the result — with a regional map and an explanation of how the model works.">نموذج ذكاء اصطناعي يتوقّع متوسط التحصيلي للمدرسة الثانوية. اختر الإدارة والمدرسة، وأدخل متوسط القدرات، ويقدّر النموذج النتيجة، مع خريطة للمناطق وشرح لكيفية عمل النموذج.</p>
+        <div class="fstats">
+          <div><b>±3.3</b><span data-en="Avg. error">متوسط الخطأ</span></div>
+          <div><b>83%</b><span data-en="Within ±5">ضمن ±5 درجات</span></div>
+          <div><b>13</b><span data-en="Regions">منطقة</span></div>
+          <div><b>5,086</b><span data-en="Schools">مدرسة</span></div>
+        </div>
+        <div class="tags"><span class="tag gold">Ridge Regression</span><span class="tag gold">Machine Learning</span><span class="tag" data-en="AI3101 team project">مشروع فريق AI3101</span></div>
+        <p class="note" data-en="Educational tool: the data mixes open data and simulated records, so results are not official figures for any school.">أداة تعليمية: البيانات خليط من بيانات مفتوحة وسجلات محاكاة، فالنتائج ليست أرقاماً رسمية لأي مدرسة.</p>
+        <div class="plinks" style="margin-top:4px">
+          <a class="btn primary" href="https://tariq-alhazmi.github.io/project_AI3101/#home" target="_blank" data-en="Open Baseera ↗">افتح بصيرة ↗</a>
+          <a class="btn" href="https://github.com/tariq-alhazmi/project_AI3101" target="_blank" data-en="Source code ↗">الكود على GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><small>Services</small><h2 data-en="Services for restaurants & cafés">خدمات للمطاعم والكافيهات</h2></div>
+      <p data-en="I’m now a service provider with Boukak, and a Zid ambassador who builds on Zid every day — I take a store from identity to a finished storefront.">صرت مقدّم خدمات مع بوكك، وسفير لمنصة زد وأشتغل عليها باحتراف. آخذ متجرك من الهوية إلى واجهة جاهزة للبيع.</p>
+    </div>
+    <div class="svcs">
+      <a class="svc hl" href="https://boukak.com/ar" target="_blank">
+        <div class="ic">★</div>
+        <h3 data-en="Service provider with Boukak">مقدّم خدمات مع بوكك</h3>
+        <p data-en="Digital loyalty cards for restaurants and cafés — stamps, cashback, discount or prepaid — added to Apple Wallet or Google Wallet with no app for the customer, plus notifications and a merchant dashboard.">بطاقات ولاء رقمية للمطاعم والكافيهات (أختام، كاش باك، خصم أو دفع مسبق) تُضاف إلى Apple Wallet أو Google Wallet بدون تطبيق للعميل، مع إشعارات ولوحة تحكم للتاجر.</p>
+        <span class="more" data-en="Boukak ↗">بوكك ↗</span>
+      </a>
+      <a class="svc hl" href="https://safeer.zid.sa/s/ar/67591923202" target="_blank">
+        <div class="ic">◆</div>
+        <h3 data-en="Zid ambassador · Zid specialist">سفير زد · محترف في زد</h3>
+        <p data-en="Official Zid ambassador page. I customize Zid stores (CSS/JS on top of the theme) and set clients up — subscribe through my page and get the 20% discount.">صفحتي كسفير لمنصة زد. أخصّص متاجر زد (CSS وJS فوق الثيم) وأجهّز العملاء، واشترك عبر صفحتي واحصل على خصم 20%.</p>
+        <span class="more" data-en="My Safeer page ↗">صفحة سفير ↗</span>
+      </a>
+      <a class="svc" href="#designs">
+        <div class="ic">✦</div>
+        <h3 data-en="Store UI design & identity">تصميم واجهات المتاجر والهوية</h3>
+        <p data-en="Store redesign in Figma, then built live on Zid or Salla: product pages, order-from-home buttons, seasonal themes and a brand identity for your café.">إعادة تصميم المتجر في فيقما ثم تنفيذه فعلياً على زد أو سلة: صفحات المنتج، زر الطلب من الرئيسية، ثيمات موسمية، وهوية بصرية لكافيهك.</p>
+        <span class="more" data-en="See THE IT Coffee ↓">شاهد THE IT Coffee ↓</span>
+      </a>
+    </div>
+    <div class="cta" style="justify-content:flex-start">
+      <a class="btn primary" href="https://wa.me/966566898320?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20(%D9%85%D8%B7%D8%B9%D9%85%2F%D9%83%D8%A7%D9%81%D9%8A%D9%87)" target="_blank" data-en="Request a service on WhatsApp ↗">اطلب خدمة على واتساب ↗</a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ APPS ============ -->
 <section id="apps">
@@ -319,6 +448,16 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     </div>
     <!-- THEIT case study -->
     <article class="project">
+      <div class="livehead">
+        <div><h3>THE IT Coffee</h3><small data-en="Live store — new screenshots, Dec 2026">المتجر المباشر — لقطات جديدة، ديسمبر 2026</small></div>
+        <a class="btn primary" href="https://theitcoffeesa.net/" target="_blank" data-en="Visit the live store ↗">زيارة المتجر الحقيقي ↗</a>
+      </div>
+      <div class="livegal">
+        <img src="img/theit-live-home.jpg" class="zoom" alt="THE IT live home">
+        <img src="img/theit-live-products.jpg" class="zoom" alt="THE IT live products">
+        <img src="img/theit-live-product.jpg" class="zoom" alt="THE IT live product page">
+      </div>
+      <p class="sub" data-en="Figma design">تصميم فيقما</p>
       <div class="shot duo">
         <figure><img src="img/theit-home-cover.jpg" class="zoom" data-full="img/theit-home.jpg" alt=""><figcaption data-en="Main theme">التصميم الأساسي</figcaption></figure>
         <figure><img src="img/theit-winter-home-cover.jpg" class="zoom" data-full="img/theit-winter-home.jpg" alt=""><figcaption data-en="Winter ❄️ seasonal theme">نسخة الشتاء ❄️ الموسمية</figcaption></figure>
@@ -328,7 +467,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
           <div class="tags"><span class="tag gold" data-en="Real client">عميل حقيقي</span><span class="tag gold">E-commerce</span><span class="tag" data-en="Zid platform">منصة زد</span><span class="tag">1920 × 1080</span></div>
           <h3 data-en="THE IT Coffee — Store Redesign">THE IT Coffee — إعادة تصميم المتجر</h3>
           <p data-en="Full redesign of a specialty-coffee store on Zid: every page and all 10 products. The goal was to keep the coffee identity while letting customers order straight from the home page. I delivered two designs — the main theme and a seasonal Winter version.">إعادة تصميم كاملة لمتجر قهوة مختصة على منصة زد، شملت كل الصفحات والمنتجات العشرة. الهدف: الحفاظ على هوية القهوة، مع تمكين العميل من الطلب مباشرة من الصفحة الرئيسية. سلّمت تصميمين: الأساسي، ونسخة موسمية للشتاء.</p>
-          <div class="plinks"><a class="btn" href="https://www.figma.com/design/WlXacnevGb4oJMa5bysAy8/the-it?node-id=20-182" target="_blank" data-en="Open in Figma ↗">افتح في فيقما ↗</a></div>
+          <div class="plinks"><a class="btn primary" href="https://theitcoffeesa.net/" target="_blank" data-en="Live store ↗">المتجر المباشر ↗</a><a class="btn" href="https://www.figma.com/design/WlXacnevGb4oJMa5bysAy8/the-it?node-id=20-182" target="_blank" data-en="Open in Figma ↗">افتح في فيقما ↗</a></div>
         </div>
         <div class="facts">
           <div class="fact"><b data-en="“Order now” on every card">«اطلب الآن» في كل بطاقة</b><span data-en="Checkout next to add-to-cart — fewer steps to buy.">زر إتمام الطلب بجانب «للسلة» لتقليل خطوات الشراء.</span></div>
@@ -476,7 +615,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
   </div>
 </section>
 
-<footer><span data-en="© 2026 Tariq Alhazmi · Makkah">© 2026 طارق الحازمي · مكة المكرمة</span> · <a href="https://www.linkedin.com/in/tariq-al-hazmi-b10035448/" target="_blank">LinkedIn</a> · <a href="https://github.com/tariq-alhazmi" target="_blank">GitHub</a></footer>
+<footer><span data-en="© 2026 Tariq Alhazmi · Makkah">© 2026 طارق الحازمي · مكة المكرمة</span> · <a href="https://www.linkedin.com/in/tariq-al-hazmi-b10035448/" target="_blank">LinkedIn</a> · <a href="https://github.com/tariq-alhazmi" target="_blank">GitHub</a> · <a href="https://safeer.zid.sa/s/ar/67591923202" target="_blank">Zid Safeer</a> · <a href="https://boukak.com/ar" target="_blank">Boukak</a></footer>
 
 <div class="lb" id="lb"><img alt=""></div>
 
@@ -496,6 +635,12 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
     try{localStorage.setItem('lang',l)}catch(_){}
   }
   btn.onclick=function(){set(html.lang==='ar'?'en':'ar')};
+  var tb=document.getElementById('theme');
+  function paint(){tb.textContent=html.dataset.theme==='dark'?'☀':'☾'}
+  tb.onclick=function(){var n=html.dataset.theme==='dark'?'light':'dark';html.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(_){}paint()};
+  paint();
+  var tl=document.getElementById('tiles');
+  if(tl)'gogooffoogoLoogoog'.split('').slice(0,16).forEach(function(c){var i=document.createElement('i');i.className=c;tl.appendChild(i)});
   var saved=null;try{saved=localStorage.getItem('lang')}catch(_){}
   if(saved==='en')set('en');
   var lb=document.getElementById('lb'),li=lb.querySelector('img');
