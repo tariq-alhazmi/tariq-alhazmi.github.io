@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>هكس | Hex — AI Developer & UX/UI Designer</title>
-<meta name="description" content="هكس — ملف أعمال مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم من مكة.">
+<meta name="description" content="هكس — ملف أعمال مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم ومصمم سلايدات وعروض تقديمية وألعاب تفاعلية من مكة.">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -229,6 +229,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 .note{font-size:13px!important}
 
 /* services */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sx{background:var(--card);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:12px;border-radius:24px;text-decoration:none;color:inherit;transition:border-color var(--tick-3) var(--glide),transform var(--tick-3) var(--glide),box-shadow var(--tick-3) var(--glide)}
+.sx:hover{border-color:rgba(var(--acc-rgb),.6);transform:translateY(-3px);box-shadow:var(--glow)}
+.sx .pic{height:120px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.sx h3{font-size:20px}.sx p{color:var(--muted);font-size:15px;flex:1}
+.sx .more{color:var(--gold2);font-weight:600;font-size:14px}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}}
 .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .svc{background:var(--card);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:10px;transition:.25s}
 .svc:hover{border-color:rgba(var(--acc-rgb),.6);transform:translateY(-3px)}
@@ -325,6 +332,7 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
       <a href="#baseera" data-en="Baseera AI">بصيرة</a>
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#designs" data-en="UI/UX">تصميم الواجهات</a>
+      <a href="#slides" data-en="Slides & games">عروض وألعاب</a>
       <a href="#apps" data-en="Apps">التطبيقات</a>
       <a href="#skills" data-en="Skills">المهارات</a>
       <a href="#about" data-en="About">عنّي</a>
@@ -341,7 +349,7 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
   <div class="wrap"><div class="txt">
     <span class="chip"><i></i><span data-en="Open to work · Restaurant & café services · Makkah">متاح للعمل · مقدّم خدمات للمطاعم والكافيهات · مكة</span></span>
     <h1 data-en-html="I build <em>smart products</em> — from the data to the interface.">أبني <em>منتجات ذكية</em> من البيانات إلى الواجهة.</h1>
-    <p data-en="AI developer and UX/UI designer. Computer Science student (AI track) at Umm Al-Qura University. I design the experience in Figma, then build it in code.">مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم. طالب علوم الحاسب (مسار الذكاء الاصطناعي) في جامعة أم القرى. أصمم التجربة في فيقما، ثم أبنيها بالكود.</p>
+    <p data-en="AI developer and UX/UI designer. Computer Science student (AI track) at Umm Al-Qura University. I design the experience in Figma, then build it in code. I also design slides, interactive presentations and interactive games.">مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم. طالب علوم الحاسب (مسار الذكاء الاصطناعي) في جامعة أم القرى. أصمم التجربة في فيقما، ثم أبنيها بالكود. وأصمم أيضاً سلايدات وعروضاً تقديمية تفاعلية وألعاباً تفاعلية.</p>
     <div class="cta">
       <a href="#baseera" class="btn primary" data-en="Try Baseera">جرّب بصيرة</a>
       <a href="#apps" class="btn" data-en="View my work">شاهد أعمالي</a>
@@ -484,6 +492,39 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
 </section>
 
 <!-- ============ APPS ============ -->
+<!-- ============ SLIDES & GAMES ============ -->
+<section id="slides">
+  <div class="wrap">
+    <div class="head">
+      <div><small>Slides &amp; Interactive</small><h2 data-en="Slides, presentations & games">سلايدات وعروض وألعاب</h2></div>
+      <p data-en="I design slide decks, interactive presentations and interactive games — presentations that build themselves in front of the audience, and games a whole class can play.">أصمم سلايدات وعروضاً تقديمية تفاعلية وألعاباً تفاعلية: عروض تبني نفسها أمام الجمهور، وألعاب يلعبها صف كامل.</p>
+    </div>
+    <div class="sgrid">
+      <a class="sx" href="https://claude.ai/artifact/RpoHGCXptQbDtpZTd7gy7N" target="_blank" rel="noopener">
+        <div class="pic"><svg width="84" height="84" viewBox="0 0 70 70" aria-hidden="true" fill="var(--gold)"><rect x="0.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="10.7" width="8.6" height="8.6" opacity="0.35"/><rect x="50.7" y="10.7" width="8.6" height="8.6" opacity="0.35"/><rect x="60.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="50.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="60.7" width="8.6" height="8.6" opacity="1"/></svg></div>
+        <div class="tags"><span class="tag gold" data-en="Interactive presentation">عرض تقديمي تفاعلي</span><span class="tag">HTML · CSS · JS</span></div>
+        <h3 data-en="A presentation that builds itself">عرض يبني نفسه أمامك</h3>
+        <p data-en="Two coloured cursors type, draw and place every element as you click through. An animated slide explains each idea.">مؤشران ملونان يكتبان ويرسمان ويضعان كل عنصر بينما تنتقل بين الشرائح، وشريحة متحركة تشرح كل فكرة.</p>
+        <span class="more" data-en="Open it live ↗">افتحه مباشرة ↗</span>
+      </a>
+      <a class="sx" href="https://claude.ai/artifact/EYBcuMd5WSjVnRXY1ofWPu" target="_blank" rel="noopener">
+        <div class="pic"><svg width="84" height="84" viewBox="0 0 70 70" aria-hidden="true" fill="var(--gold)"><rect x="0.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="50.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="50.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="60.7" width="8.6" height="8.6" opacity="1"/></svg></div>
+        <div class="tags"><span class="tag gold" data-en="Live presentation">عرض حي</span><span class="tag" data-en="13 slides">13 شريحة</span><span class="tag" data-en="Presenter view">وضع المقدّم</span></div>
+        <h3 data-en="A live 13-slide deck">عرض حي من 13 شريحة</h3>
+        <p data-en="Named cursors write titles, draw charts and place cards as each slide opens. Clicker-friendly, with a presenter view and speaker notes.">مؤشرات بأسماء تكتب العناوين وترسم المخططات وتضع البطاقات عند فتح كل شريحة. يعمل بالريموت، مع وضع مقدّم وملاحظات للمتحدث.</p>
+        <span class="more" data-en="Open it live ↗">افتحه مباشرة ↗</span>
+      </a>
+      <a class="sx" href="https://claude.ai/artifact/KZJ55sD76tdkEWBLtzJPg1" target="_blank" rel="noopener">
+        <div class="pic"><svg width="84" height="84" viewBox="0 0 70 70" aria-hidden="true" fill="var(--gold)"><rect x="20.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="0.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="10.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="20.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="30.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="20.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="30.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="40.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="40.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="50.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="50.7" width="8.6" height="8.6" opacity="1"/><rect x="0.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="10.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="50.7" y="60.7" width="8.6" height="8.6" opacity="1"/><rect x="60.7" y="60.7" width="8.6" height="8.6" opacity="1"/></svg></div>
+        <div class="tags"><span class="tag gold" data-en="Interactive game">لعبة تفاعلية</span><span class="tag" data-en="Two teams">فريقان</span><span class="tag" data-en="Classroom">للصف</span></div>
+        <h3 data-en="A classroom quiz game">لعبة مسابقة للصف</h3>
+        <p data-en="Two teams name themselves and race the clock to answer questions. The higher score wins, with encouraging messages and confetti.">فريقان يسمّيان نفسيهما ويتسابقان مع الوقت للإجابة عن الأسئلة. يفوز الأعلى نقاطاً، مع رسائل تشجيع وقصاصات ملونة.</p>
+        <span class="more" data-en="Play it ↗">العبها ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="apps">
   <div class="wrap">
     <div class="head">
@@ -603,7 +644,7 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
         <div class="pills"><span>Python</span><span>Machine Learning</span><span>Data Cleaning</span><span>Java</span><span>SQL</span><span>Laravel</span><span>Data Structures</span><span>Algorithms</span><span>Linux</span><span>Bash</span><span>Git & GitHub</span><span>MIPS Assembly</span></div>
       </div>
       <div class="sk"><h3><i>◇</i><span data-en="Design">التصميم</span></h3>
-        <div class="pills"><span>Figma</span><span>UI Design</span><span>UX Flows</span><span>Prototyping</span><span>Design Systems</span><span>Accessibility</span><span>Brand Identity</span><span>RTL Interfaces</span><span>Canva</span></div>
+        <div class="pills"><span>Figma</span><span>UI Design</span><span>UX Flows</span><span>Prototyping</span><span>Design Systems</span><span>Accessibility</span><span>Brand Identity</span><span>RTL Interfaces</span><span>Canva</span><span>Slide Design</span><span>Interactive Presentations</span><span>Interactive Games</span></div>
       </div>
     </div>
   </div>
@@ -728,7 +769,7 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
   if(tl){[].forEach.call(tl.children,function(i,n){i.style.setProperty('--n',n)});requestAnimationFrame(function(){tl.classList.add('go')})}
   var px=document.querySelector('.pixel');if(px)requestAnimationFrame(function(){px.classList.add('go')});
   // scroll reveal
-  var rv=document.querySelectorAll('.project,.svc,.fcard,.sk,.tl,.card,.live,.exp,.book,.head');
+  var rv=document.querySelectorAll('.project,.svc,.sx,.fcard,.sk,.tl,.card,.live,.exp,.book,.head');
   rv.forEach(function(e){e.classList.add('rv')});
   if('IntersectionObserver' in window&&!reduce){
     var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in')},900)}})},{threshold:.12});
