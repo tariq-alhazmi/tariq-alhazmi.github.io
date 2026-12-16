@@ -691,11 +691,11 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
     if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){applyTheme(n);return}
     var r=tb.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height/2,W=innerWidth,H=innerHeight,cell=28,steps=14,
         maxR=Math.hypot(Math.max(ox,W-ox),Math.max(oy,H-oy))+cell*1.5,
-        c=document.createElement('canvas'),g;c.width=W;c.height=H;g=c.getContext('2d');
+        dpr=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas'),g;c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);g=c.getContext('2d');g.scale(dpr,dpr);
     function mask(k){
       var rad=maxR*Math.pow(k/steps,.85);g.clearRect(0,0,W,H);g.fillStyle='#000';
-      var sx=ox%cell-cell,sy=oy%cell-cell;
-      for(var x=sx;x<W;x+=cell)for(var y=sy;y<H;y+=cell)if(Math.hypot(x+cell/2-ox,y+cell/2-oy)<=rad)g.fillRect(x,y,cell,cell);
+      var sx=Math.round(ox%cell)-cell,sy=Math.round(oy%cell)-cell;
+      for(var x=sx;x<W;x+=cell)for(var y=sy;y<H;y+=cell)if(Math.hypot(x+cell/2-ox,y+cell/2-oy)<=rad)g.fillRect(x,y,cell+1,cell+1);
       return 'url('+c.toDataURL()+')';
     }
     html.style.setProperty('--pxm',mask(0));
