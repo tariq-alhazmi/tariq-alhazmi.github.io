@@ -318,6 +318,17 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
 @keyframes pxhold{from{opacity:1}to{opacity:1}}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2;-webkit-mask-image:var(--pxm);mask-image:var(--pxm);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+/* TikTok pointer */
+.tk{display:flex;direction:ltr;align-items:flex-start;gap:6px;width:fit-content;margin-bottom:26px}
+.tk img{height:144px;width:auto;image-rendering:pixelated;display:block;flex:none}
+.tk .day{display:none}[data-theme="day"] .tk .night{display:none}[data-theme="day"] .tk .day{display:block}
+.tk-pill{margin-top:58px;display:flex;flex-direction:column;gap:2px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);text-decoration:none;direction:rtl;transition:border-color var(--tick-2) var(--glide),transform var(--tick-2) var(--glide)}
+.tk-pill small{font-size:12px;color:var(--muted)}.tk-pill b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:16px;direction:ltr;text-align:left;color:var(--gold)}
+.tk-pill:hover{border-color:var(--gold);transform:translateX(3px)}
+@keyframes tkbob{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-3px)}}
+.tk img{animation:tkbob 1.2s steps(1,end) infinite}
+@media(prefers-reduced-motion:reduce){.tk img{animation:none}}
 </style>
 </head>
 <body>
@@ -347,6 +358,7 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
   <canvas id="px" aria-hidden="true"></canvas>
   <div class="tiles" id="tiles" aria-hidden="true"></div>
   <div class="wrap"><div class="txt">
+    <div class="tk"><img class="night" src="img/hex-point.svg" alt="" width="102" height="144"><img class="day" src="img/hex-point-day.svg" alt="" width="102" height="144"><a class="tk-pill" href="https://www.tiktok.com/@t.hex0" target="_blank" rel="noopener"><small data-en="Follow Hex on TikTok">تابع هكس على تيك توك</small><b>@t.hex0 ↗</b></a></div>
     <span class="chip"><i></i><span data-en="Open to work · Restaurant & café services · Makkah">متاح للعمل · مقدّم خدمات للمطاعم والكافيهات · مكة</span></span>
     <h1 data-en-html="I build <em>smart products</em> — from the data to the interface.">أبني <em>منتجات ذكية</em> من البيانات إلى الواجهة.</h1>
     <p data-en="AI developer and UX/UI designer. Computer Science student (AI track) at Umm Al-Qura University. I design the experience in Figma, then build it in code. I also design slides, interactive presentations and interactive games.">مطوّر ذكاء اصطناعي ومصمم واجهات وتجربة مستخدم. طالب علوم الحاسب (مسار الذكاء الاصطناعي) في جامعة أم القرى. أصمم التجربة في فيقما، ثم أبنيها بالكود. وأصمم أيضاً سلايدات وعروضاً تقديمية تفاعلية وألعاباً تفاعلية.</p>
