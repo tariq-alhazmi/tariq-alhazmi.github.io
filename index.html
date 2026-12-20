@@ -36,10 +36,10 @@ img{max-width:100%;display:block}
 .wrap{max-width:var(--max);margin:auto;padding:0 24px}
 
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:var(--navbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:var(--navbg);contain:layout paint;border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
 .logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
-@keyframes hxscan{0%,66%,100%{opacity:.28}74%,88%{opacity:1}}.sc{animation:hxscan 3s steps(4,end) infinite}@media(prefers-reduced-motion:reduce){.sc{animation:none}}.hx{fill:var(--gold);flex:none}.hr{fill:var(--text)}
+@keyframes hxscan{0%,66%,100%{opacity:.28}74%,88%{opacity:1}}.sc{animation:hxscan 3s steps(4,end) infinite}@media(prefers-reduced-motion:reduce){.sc{animation:none}}.hx{fill:var(--gold);flex:none;contain:paint}.hr{fill:var(--text)}
 .logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;box-shadow:var(--glow);background:var(--gold);color:var(--on-accent);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px}
 .links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
 .links a:hover{color:var(--text)}
@@ -293,11 +293,11 @@ html[lang="en"] .pixel{transform-origin:left center}
 
 /* ===== from tuwaiq-attendance: aurora, dithered pixel canvas, segmented progress, glass ===== */
 .aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.3;will-change:transform}
+.aurora i{position:absolute;border-radius:50%;opacity:.3;will-change:transform}
 html[data-theme="day"] .aurora i{opacity:.55}
-.aurora .a{width:460px;height:460px;background:var(--aur1);top:-120px;inset-inline-end:-80px;animation:aur1 26s ease-in-out infinite}
-.aurora .b{width:380px;height:380px;background:var(--aur2);top:180px;inset-inline-start:-100px;animation:aur2 32s ease-in-out infinite}
-.aurora .c{width:420px;height:420px;background:var(--aur3);bottom:-200px;inset-inline-end:30%;animation:aur3 29s ease-in-out infinite}
+.aurora .a{width:460px;height:460px;background:radial-gradient(circle,var(--aur1) 0%,transparent 68%);top:-120px;inset-inline-end:-80px;animation:aur1 26s ease-in-out infinite}
+.aurora .b{width:380px;height:380px;background:radial-gradient(circle,var(--aur2) 0%,transparent 68%);top:180px;inset-inline-start:-100px;animation:aur2 32s ease-in-out infinite}
+.aurora .c{width:420px;height:420px;background:radial-gradient(circle,var(--aur3) 0%,transparent 68%);bottom:-200px;inset-inline-end:30%;animation:aur3 29s ease-in-out infinite}
 @keyframes aur1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-90px,70px) scale(1.15)}}
 @keyframes aur2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(110px,-60px) scale(.9)}}
 @keyframes aur3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,-90px) scale(1.2)}}
@@ -305,8 +305,8 @@ html[data-theme="day"] .aurora i{opacity:.55}
 .hero>.wrap,.hero .tiles{z-index:2}
 .navp{position:absolute;inset-inline:0;bottom:-1px;height:3px;pointer-events:none;background:linear-gradient(var(--gold),var(--gold)) no-repeat;background-size:var(--p,0%) 100%;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 14px);mask-image:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 14px)}
 html[dir="rtl"] .navp{background-position:right}
-nav{-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
-.fcard,.svc,.card,.sk,.tl,.project,.book{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav{-webkit-backdrop-filter:none;backdrop-filter:none}
+.fcard,.svc,.card,.sk,.tl,.project,.book{-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-theme="day"] .project,html[data-theme="day"] .svc,html[data-theme="day"] .card,html[data-theme="day"] .sk,html[data-theme="day"] .tl{box-shadow:0 6px 20px -10px rgba(11,85,102,.28)}
 html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme="night"] .card{box-shadow:0 10px 30px -12px rgba(0,0,0,.65)}
 @keyframes pop{0%{opacity:0;transform:scale(.6)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
