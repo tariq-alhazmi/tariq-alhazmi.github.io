@@ -245,6 +245,10 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-s
 .svc .more{color:var(--gold2);font-weight:600;font-size:14px;margin-top:6px}
 .svc.hl{border:1.5px solid rgba(var(--acc-rgb),.6);box-shadow:var(--glow)}
 .livegal{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:0 36px 6px}
+.livegal.five{grid-template-columns:repeat(6,1fr)}
+.livegal.five img{aspect-ratio:1264/637;height:auto;grid-column:span 2;object-fit:cover}
+.livegal.five img:nth-child(-n+2){grid-column:span 3}
+@media(max-width:900px){.livegal.five{grid-template-columns:1fr}.livegal.five img,.livegal.five img:nth-child(-n+2){grid-column:auto}}
 .livegal img{border-radius:14px;border:1px solid var(--line);cursor:zoom-in;aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%;height:100%}
 .livehead{padding:30px 36px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .livehead h3{font-size:22px}
@@ -372,7 +376,7 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
     <div class="stats">
       <div><b>1</b><span data-en="Published AI model">نموذج ذكاء اصطناعي منشور</span></div>
       <div><b>2</b><span data-en="Full web apps">تطبيقات ويب كاملة</span></div>
-      <div><b>5</b><span data-en="UI/UX designs">تصاميم واجهات</span></div>
+      <div><b>6</b><span data-en="UI/UX designs">تصاميم واجهات</span></div>
       <div><b>3</b><span data-en="Themes in Mizan">ثيمات في ميزان</span></div>
     </div>
   </div></div>
@@ -445,6 +449,34 @@ html[data-theme="night"] .project,html[data-theme="night"] .svc,html[data-theme=
       <div><small>UI / UX</small><h2 data-en="Interface Design">تصميم الواجهات</h2></div>
       <p data-en="Interfaces designed in Figma — for real clients, course projects and my own products.">واجهات صممتها في فيقما، لعملاء حقيقيين ولمشاريع دراسية ولمنتجاتي الخاصة.</p>
     </div>
+    <!-- BREWLAB case study -->
+    <article class="project">
+      <div class="livehead">
+        <div><h3>BREWLAB</h3><small data-en="Live store — designed and built end to end">المتجر المباشر — صممته وبنيته من الصفر حتى الإطلاق</small></div>
+        <a class="btn primary" href="https://brewlab.zid.store/" target="_blank" rel="noopener" data-en="Visit the live store ↗">زيارة المتجر الحقيقي ↗</a>
+      </div>
+      <div class="livegal five">
+        <img loading="lazy" decoding="async" src="img/brewlab-home.jpg" class="zoom" alt="BREWLAB home page">
+        <img loading="lazy" decoding="async" src="img/brewlab-product.jpg" class="zoom" alt="BREWLAB product page">
+        <img loading="lazy" decoding="async" src="img/brewlab-products.jpg" class="zoom" alt="BREWLAB products">
+        <img loading="lazy" decoding="async" src="img/brewlab-notes.jpg" class="zoom" alt="BREWLAB flavor notes and brew recipe">
+        <img loading="lazy" decoding="async" src="img/brewlab-recipe.jpg" class="zoom" alt="BREWLAB brew recipe details">
+      </div>
+      <div class="body">
+        <div>
+          <div class="tags"><span class="tag gold" data-en="Real client">عميل حقيقي</span><span class="tag gold">E-commerce</span><span class="tag" data-en="Zid platform">منصة زد</span><span class="tag" data-en="Brand identity">هوية بصرية</span></div>
+          <h3 data-en="BREWLAB — Full Store &amp; Brand Identity">BREWLAB — متجر وهوية بصرية كاملة</h3>
+          <p data-en="A specialty coffee roastery that treats coffee as a lab experiment. I designed the whole store from scratch for the client: the full visual identity and brand guide, the look and feel, the product images and listings, the flavor-note cards and the brew recipe on every product page. All of it was my work, from the first sketch to the live store.">محمصة قهوة مختصة تتعامل مع القهوة كتجربة في مختبر. صممت المتجر بالكامل من الصفر للعميل: ملف الهوية البصرية الكامل، والشكل العام، وصور المنتجات وإضافتها للمتجر، وبطاقات إيحاءات النكهة، ووصفة التحضير في كل صفحة منتج. العمل كله مني، من أول فكرة حتى المتجر المباشر.</p>
+          <div class="plinks"><a class="btn primary" href="https://brewlab.zid.store/" target="_blank" rel="noopener" data-en="Live store ↗">المتجر المباشر ↗</a></div>
+        </div>
+        <div class="facts">
+          <div class="fact"><b data-en="Complete brand identity">هوية بصرية متكاملة</b><span data-en="Logo, colors, fonts, characters, packaging and a full brand guide.">شعار وألوان وخطوط وشخصيات وتغليف مع دليل هوية كامل.</span></div>
+          <div class="fact"><b data-en="Flavor notes on every crop">إيحاءات النكهة لكل محصول</b><span data-en="Hand-drawn icons for each flavor, so the customer sees the taste before buying.">أيقونة مرسومة لكل نكهة، ليرى العميل الطعم قبل الشراء.</span></div>
+          <div class="fact"><b data-en="Brew recipes in the product page">وصفة التحضير داخل المنتج</b><span data-en="V60 hot, V60 iced and espresso, with steps, water temperature, ice and volume.">V60 حار وبارد وإسبريسو، بالخطوات وحرارة الماء والثلج والكمية.</span></div>
+        </div>
+      </div>
+    </article>
+
     <!-- THEIT case study -->
     <article class="project">
       <div class="livehead">
